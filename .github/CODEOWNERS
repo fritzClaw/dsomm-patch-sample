@@ -1,0 +1,14 @@
+# CODEOWNERS — defines who reviews patches and dependency updates
+# DSOMM: patch policy requires responsible roles to be defined.
+
+# Default: tech lead reviews everything
+* @fritzClaw
+
+# Patch policy document — tech lead must approve changes
+/PatchManagement.md @fritzClaw
+
+# Docker and CI/CD config — DevOps owns these
+/Dockerfile @fritzClaw
+/.github/workflows/ @fritzClaw
+/.github/dependabot.yml @fritzClaw
+/.github/renovate.json @fritzClaw

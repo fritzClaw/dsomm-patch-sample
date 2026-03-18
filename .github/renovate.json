@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "DSOMM Practice: 'Automated PRs for patches' (Level 1) + 'Automated merge of automated PRs' (Level 2). Renovate as an alternative/complement to Dependabot.",
+  "extends": [
+    "config:recommended"
+  ],
+  "labels": ["dependencies", "automated-pr"],
+  "prCreation": "immediate",
+  "packageRules": [
+    {
+      "description": "Auto-merge patch updates after 72h grace period (PatchManagement.md policy)",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "stabilityDays": 3
+    },
+    {
+      "description": "Auto-merge GitHub Actions minor/patch updates",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "stabilityDays": 3
+    },
+    {
+      "description": "Minor and major updates require manual review",
+      "matchUpdateTypes": ["minor", "major"],
+      "matchManagers": ["pip_requirements", "dockerfile"],
+      "automerge": false,
+      "addLabels": ["needs-review"]
+    }
+  ],
+  "dockerfile": {
+    "enabled": true
+  },
+  "pip_requirements": {
+    "enabled": true,
+    "fileMatch": ["app/requirements.txt"]
+  }
+}
