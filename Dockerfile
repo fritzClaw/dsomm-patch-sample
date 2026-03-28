@@ -3,7 +3,7 @@
 # See: https://github.com/GoogleContainerTools/distroless
 
 # --- Build stage ---
-FROM python:3.13-slim AS builder
+FROM python:3.14-slim AS builder
 
 WORKDIR /app
 COPY app/requirements.txt .
